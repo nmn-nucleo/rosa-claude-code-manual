@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosa — Seu Claude Code</title>
+<meta name="description" content="Manual personalizado do Claude Code para Rosa — marketing, ciência, conteúdo e automação.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;color:#b0ada6;background:#0e0f14;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font:inherit;cursor:pointer}a{text-decoration:none}
+
+:root{
+  --bg0:#09090d;--bg1:#0e0f14;--bg2:#141620;--bg3:#1c1e28;--bg4:#24263280;
+  --t1:#f0ede6;--t2:#b0ada6;--t3:#969390;--t4:#454340;
+  --au:#d9a832;--au1:#f5cf6a;--au3:#b88420;--aubg:rgba(217,168,50,.07);
+  --plg:#6ec6a0;--plg-bg:rgba(110,198,160,.07);--plg-b:rgba(110,198,160,.22);
+  --gsd:#7c6aff;--gsd-bg:rgba(124,106,255,.07);--gsd-b:rgba(124,106,255,.22);
+  --gsp:#e8527a;--gsp-bg:rgba(232,82,122,.07);--gsp-b:rgba(232,82,122,.22);
+  --sup:#e8a84b;--sup-bg:rgba(232,168,75,.07);--sup-b:rgba(232,168,75,.22);
+  --ok:#2dbf8a;--ok-bg:rgba(45,191,138,.07);--ok-b:rgba(45,191,138,.2);
+  --err:#e24b4a;--err-bg:rgba(226,75,74,.07);--err-b:rgba(226,75,74,.2);
+  --b1:rgba(255,255,255,.05);--b2:rgba(255,255,255,.09);--b3:rgba(255,255,255,.15);
+  --f-d:'Syne',sans-serif;--f-b:'DM Sans',sans-serif;--f-m:'JetBrains Mono',monospace;
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:20px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --dur-fast:120ms;--dur-base:200ms;--dur-slow:350ms;--dur-entrance:600ms;
+  --glass-bg:rgba(14,15,20,0.85);--glass-blur:blur(24px);--glass-border:rgba(255,255,255,.06);
+  --shadow-sm:0 2px 8px rgba(0,0,0,0.2);--shadow-md:0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* Layout */
+.W{max-width:860px;margin:0 auto;padding:96px 32px}
+.W:first-child{padding-top:64px}
+@media(max-width:768px){.W{padding:48px 16px}.W:first-child{padding-top:48px}}
+
+/* Header */
+.hi{position:sticky;top:0;z-index:100;height:56px;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--glass-border);display:flex;align-items:center;padding:0 24px;gap:16px}
+.hi-logo{font-family:var(--f-d);font-weight:800;font-size:17px;color:var(--t1);display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0}
+.hi-gem{width:20px;height:20px;background:var(--au);clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);flex-shrink:0}
+.hi-nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.hi-nav::-webkit-scrollbar{display:none}
+.nb{position:relative;padding:6px 14px;border-radius:100px;font-family:var(--f-b);font-size:13px;font-weight:400;color:var(--t3);background:transparent;border:none;cursor:pointer;transition:color var(--dur-base) var(--ease),background var(--dur-base) var(--ease);white-space:nowrap}
+.nb:hover{color:var(--t1);background:var(--bg4)}
+.nb.active{color:var(--bg0);background:var(--au);font-weight:600;box-shadow:0 0 20px rgba(217,168,50,0.15)}
+
+/* Pages */
+.page{display:none}
+.page.active{display:block;animation:pageEnter var(--dur-entrance) var(--ease) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.page.active>.W>*{animation:fadeUp var(--dur-entrance) var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.page.active>.W>*:nth-child(1){animation-delay:0ms}
+.page.active>.W>*:nth-child(2){animation-delay:60ms}
+.page.active>.W>*:nth-child(3){animation-delay:120ms}
+.page.active>.W>*:nth-child(4){animation-delay:180ms}
+.page.active>.W>*:nth-child(5){animation-delay:240ms}
+.page.active>.W>*:nth-child(6){animation-delay:300ms}
+.page.active>.W>*:nth-child(7){animation-delay:360ms}
+.page.active>.W>*:nth-child(8){animation-delay:420ms}
+.page.active>.W>*:nth-child(9){animation-delay:480ms}
+.page.active>.W>*:nth-child(10){animation-delay:540ms}
+
+/* Typography */
+.ey{font-family:var(--f-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--au);margin-bottom:12px}
+.DH{font-family:var(--f-d);font-weight:800;font-size:clamp(36px,6vw,64px);letter-spacing:-.04em;color:var(--t1);line-height:1.05;margin-bottom:16px}
+.DH em{color:var(--au);font-style:normal}
+.sh{font-family:var(--f-d);font-weight:700;font-size:clamp(18px,2.5vw,26px);letter-spacing:-.03em;color:var(--t1);margin-bottom:16px;margin-top:48px}
+.sh:first-child{margin-top:0}
+.dl{font-size:17px;color:var(--t2);line-height:1.7;max-width:560px;margin-bottom:24px}
+.ss{font-family:var(--f-b);font-size:13px;color:var(--t3);margin-bottom:24px}
+
+/* Cards */
+.card{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r-xl);padding:32px;margin-bottom:16px;transition:border-color .2s,transform .35s}
+.card:hover{border-color:var(--b2);transform:translateY(-2px)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:32px}
+.stat-card{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r-xl);padding:20px;text-align:center}
+.stat-num{font-family:var(--f-d);font-weight:800;font-size:clamp(24px,4vw,42px);color:var(--au);display:block;letter-spacing:-.03em}
+.stat-lbl{font-family:var(--f-m);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;margin-top:4px}
+
+/* Code */
+.code{background:var(--bg0);border:1px solid var(--b1);border-radius:var(--r-xl);overflow:hidden;position:relative;margin-bottom:16px}
+.code::before{content:'';display:block;height:36px;background:var(--bg2);border-bottom:1px solid var(--b1);background-image:radial-gradient(circle 4px at 16px 50%,#e24b4a 4px,transparent 4px),radial-gradient(circle 4px at 32px 50%,#e8a84b 4px,transparent 4px),radial-gradient(circle 4px at 48px 50%,#2dbf8a 4px,transparent 4px);background-repeat:no-repeat}
+.code-body{padding:24px 32px;font-family:var(--f-m);font-size:12.5px;line-height:1.9;overflow-x:auto;color:var(--t2)}
+.cm{color:#708595}.ch{color:var(--au1)}.cc{color:#d4d0c8}
+.cpbtn{position:absolute;top:6px;right:12px;font-family:var(--f-m);font-size:10px;padding:6px 12px;border-radius:100px;background:var(--bg4);border:1px solid var(--b1);color:var(--t3);cursor:pointer;transition:color .12s,border-color .12s}
+.cpbtn:hover{color:var(--t1);border-color:var(--b2)}
+.cpbtn.ok{color:var(--ok);border-color:var(--ok-b)}
+
+/* Grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.g2,.g3{grid-template-columns:1fr}}
+
+/* Command cards */
+.cmd{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r-lg);padding:16px;transition:border-color .2s}
+.cmd:hover{border-color:var(--b2)}
+.cmd-name{font-family:var(--f-m);font-size:13px;color:var(--au1);margin-bottom:4px}
+.cmd-desc{font-size:12px;color:var(--t3);line-height:1.5}
+
+/* Plugin rows */
+.plg-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--b1)}
+.plg-row:last-child{border-bottom:none}
+.plg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.plg-name{font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);min-width:180px}
+.plg-desc{font-size:12px;color:var(--t3)}
+@media(max-width:600px){.plg-row{flex-direction:column;align-items:flex-start;gap:4px}.plg-name{min-width:auto}}
+
+/* Tips */
+.tip{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r-xl);padding:24px;margin-bottom:12px;border-left:3px solid var(--au)}
+.tip-title{font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px}
+.tip-text{font-size:13px;color:var(--t2);line-height:1.7}
+
+/* Agent cards */
+.agent{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r-xl);padding:28px;margin-bottom:16px;transition:border-color .2s,transform .35s}
+.agent:hover{border-color:var(--b2);transform:translateY(-2px)}
+.agent-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.agent-num{font-family:var(--f-d);font-weight:800;font-size:22px}
+.agent-title{font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1)}
+.agent-sub{font-family:var(--f-m);font-size:10.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em}
+.agent-desc{font-size:13px;color:var(--t2);margin-bottom:16px}
+.agent-flow{font-family:var(--f-m);font-size:11px;color:var(--t3);background:var(--bg0);border:1px solid var(--b1);border-radius:var(--r-md);padding:12px 16px;margin-bottom:12px}
+.agent-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:var(--f-m);font-size:10px;padding:3px 10px;border-radius:100px}
+
+/* Alert */
+.alert{border-radius:var(--r-lg);padding:24px;margin-bottom:24px}
+.alert-ok{background:var(--ok-bg);border:1px solid var(--ok-b)}
+.alert-warn{background:var(--sup-bg);border:1px solid var(--sup-b)}
+.alert-label{font-family:var(--f-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:8px}
+.alert-ok .alert-label{color:var(--ok)}
+.alert-warn .alert-label{color:var(--sup)}
+
+/* Steps */
+.steps{position:relative;padding-left:48px}
+.steps::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--b1),var(--b2) 50%,var(--b1))}
+.step{position:relative;padding-bottom:32px}
+.step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-m);font-size:12px;font-weight:500;position:absolute;left:-48px;background:var(--aubg);color:var(--au);border:1px solid rgba(217,168,50,.2)}
+.step-title{font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px}
+.step-desc{font-size:13px;color:var(--t2);line-height:1.6}
+
+/* Badge */
+.badge{font-family:var(--f-m);font-size:10px;font-weight:500;padding:3px 10px;border-radius:100px;letter-spacing:.04em}
+.b-ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-b)}
+.b-warn{background:var(--sup-bg);color:var(--sup);border:1px solid var(--sup-b)}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-family:var(--f-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);padding:12px;text-align:left;border-bottom:1px solid var(--b2)}
+.tbl td{padding:12px;border-bottom:1px solid var(--b1);color:var(--t2)}
+.tbl tr:hover td{background:var(--bg3)}
+.tbl-wrap{overflow-x:auto;border-radius:var(--r-xl);border:1px solid var(--b1);margin-bottom:24px}
+
+/* Divider */
+.divider{height:1px;background:var(--b1);margin:48px 0}
+
+/* Project cards */
+.proj{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r-xl);padding:24px;transition:border-color .2s,transform .35s}
+.proj:hover{border-color:var(--b2);transform:translateY(-2px)}
+.proj-title{font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px}
+.proj-desc{font-size:12px;color:var(--t3);margin-bottom:12px;line-height:1.6}
+.proj-cmd{font-family:var(--f-m);font-size:11px;color:var(--au1)}
+
+/* Footer */
+.footer{font-family:var(--f-m);font-size:10.5px;color:var(--t4);text-align:center;padding:48px 16px;border-top:1px solid var(--b1);margin-top:64px}
+
+/* Level badge */
+.lvl{display:inline-block;font-family:var(--f-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;padding:3px 12px;border-radius:100px;margin-bottom:16px}
+
+/* Marquee */
+.marquee{width:100%;overflow:hidden;background:var(--bg0);border-bottom:1px solid var(--b1);padding:10px 0;position:relative}
+.marquee::before,.marquee::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(to right,var(--bg0),transparent)}
+.marquee::after{right:0;background:linear-gradient(to left,var(--bg0),transparent)}
+.marquee-track{display:flex;animation:marqueeScroll 60s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:8px;padding:0 32px;white-space:nowrap;font-family:var(--f-m);font-size:11px;letter-spacing:.06em}
+.marquee-item span{color:var(--t3)}
+.marquee-item strong{color:var(--au1);font-weight:500}
+.marquee-star{color:var(--au);font-size:8px;flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* Chat bubbles */
+.chat{background:var(--bg0);border:1px solid var(--b1);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;overflow:hidden}
+.chat-label{font-family:var(--f-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--t4);margin-bottom:16px}
+.bubble{padding:12px 16px;border-radius:var(--r-lg);margin-bottom:8px;font-size:13px;line-height:1.6;max-width:85%}
+.bubble-user{background:var(--aubg);border:1px solid rgba(217,168,50,.15);color:var(--au1);margin-left:auto;text-align:right}
+.bubble-ai{background:var(--bg3);border:1px solid var(--b1);color:var(--t2)}
+.bubble-label{font-family:var(--f-m);font-size:9px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;display:block}
+.bubble-user .bubble-label{color:var(--au3)}
+.bubble-ai .bubble-label{color:var(--t4)}
+
+/* FAQ */
+.faq{border-top:1px solid var(--b1)}
+.fi{border-bottom:1px solid var(--b1)}
+.fq{padding:20px 0;font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:none;border:none;width:100%;text-align:left;transition:color .2s}
+.fq:hover{color:var(--au)}
+.ficon{font-size:18px;color:var(--t4);transition:transform .35s var(--ease),color .2s;flex-shrink:0;margin-left:16px}
+.fi.open .ficon{transform:rotate(45deg);color:var(--au)}
+.fa{max-height:0;overflow:hidden;color:var(--t2);font-size:13px;line-height:1.7;transition:max-height .35s var(--ease),padding .35s}
+.fi.open .fa{max-height:500px;padding-bottom:20px}
+
+/* Comparison */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:var(--r-xl);overflow:hidden;margin-bottom:16px}
+.cmp-bad,.cmp-good{padding:24px}
+.cmp-bad{background:rgba(226,75,74,.04);border-right:1px solid var(--err-b)}
+.cmp-good{background:rgba(45,191,138,.04)}
+.cmp-h{font-family:var(--f-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
+.cmp-bad .cmp-h{color:var(--err)}
+.cmp-good .cmp-h{color:var(--ok)}
+.cmp-text{font-size:13px;line-height:1.7}
+@media(max-width:600px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<header class="hi">
+  <div class="hi-logo"><div class="hi-gem"></div>Rosa</div>
+  <nav class="hi-nav">
+    <button class="nb active" data-tab="inicio" onclick="pg('inicio',this)">Inicio</button>
+    <button class="nb" data-tab="instalado" onclick="pg('instalado',this)">Instalado</button>
+    <button class="nb" data-tab="comandos" onclick="pg('comandos',this)">Comandos</button>
+    <button class="nb" data-tab="dicas" onclick="pg('dicas',this)">Dicas</button>
+    <button class="nb" data-tab="agentes" onclick="pg('agentes',this)">Agentes</button>
+    <button class="nb" data-tab="projetos" onclick="pg('projetos',this)">Projetos</button>
+    <button class="nb" data-tab="economia" onclick="pg('economia',this)">Economia</button>
+    <button class="nb" data-tab="cola" onclick="pg('cola',this)" style="border:1px solid rgba(217,168,50,.15)">Cola</button>
+  </nav>
+</header>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Um pequeno passo no código,</span> <strong>um grande salto para seus projetos</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Houston,</span> <strong>a Rosa decolou</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Destino:</span> <strong>direto pra Lua — e além</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>De zero a órbita,</span> <strong>um comando de cada vez</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>O céu não é o limite</span> <strong>quando você tem um copiloto</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Explorando novos mundos,</span> <strong>uma linha de código por vez</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>3... 2... 1...</span> <strong>lançamento autorizado</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Cada projeto é uma missão,</span> <strong>cada commit é um salto</strong></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Um pequeno passo no código,</span> <strong>um grande salto para seus projetos</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Houston,</span> <strong>a Rosa decolou</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Destino:</span> <strong>direto pra Lua — e além</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>De zero a órbita,</span> <strong>um comando de cada vez</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>O céu não é o limite</span> <strong>quando você tem um copiloto</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Explorando novos mundos,</span> <strong>uma linha de código por vez</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>3... 2... 1...</span> <strong>lançamento autorizado</strong></div>
+    <div class="marquee-item"><span class="marquee-star">&#9733;</span><span>Cada projeto é uma missão,</span> <strong>cada commit é um salto</strong></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ==================== TAB 1: INICIO ==================== -->
+<div class="page active" id="page-inicio">
+<div class="W">
+  <div>
+    <div class="ey">Manual pessoal</div>
+    <h1 class="DH">Rosa, bem-vinda ao<br><em>Claude Code</em></h1>
+    <p class="dl">O Claude Code é sua ferramenta de programação e automação. Você pede em português, ele constrói. Este manual mostra tudo que está configurado, como usar, e o que você pode criar.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><span class="stat-num">119</span><span class="stat-lbl">Skills</span></div>
+    <div class="stat-card"><span class="stat-num">45</span><span class="stat-lbl">Agentes</span></div>
+    <div class="stat-card"><span class="stat-num">12</span><span class="stat-lbl">Comandos</span></div>
+    <div class="stat-card"><span class="stat-num">7</span><span class="stat-lbl">Plugins</span></div>
+    <div class="stat-card"><span class="stat-num">5</span><span class="stat-lbl">Regras</span></div>
+    <div class="stat-card"><span class="stat-num">13</span><span class="stat-lbl">Hooks</span></div>
+  </div>
+
+  <div class="alert alert-ok">
+    <div class="alert-label">Tudo instalado e funcionando</div>
+    <p style="font-size:13px;color:var(--t2)">Seu ambiente está pronto. O Claude responde em português, explica cada passo, protege contra erros, e tem comandos prontos para tudo que você precisa.</p>
+  </div>
+
+  <!-- O que é o Claude Code -->
+  <div class="sh">Mas afinal, o que é o Claude Code?</div>
+  <p style="font-size:15px;color:var(--t2);line-height:1.8;margin-bottom:24px">Imagine ter um assistente que sabe programar, criar sites, analisar dados, escrever artigos, e automatizar tarefas — e que você pode conversar com ele em português normal. É isso que o Claude Code faz. Ele vive no seu terminal (aquela tela preta do computador), e quando você diz <strong style="color:var(--au1)">"cria um site de portfolio"</strong>, ele realmente cria o site. Código, design, tudo. E o melhor: ele foi configurado pra te explicar cada passo, porque você está aprendendo.</p>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;color:var(--t1);margin-bottom:12px">Pense assim:</div>
+    <div class="g3" style="gap:16px">
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">&#128172;</div><p style="font-size:12px;color:var(--t3)"><strong style="color:var(--t1)">Você fala</strong><br>em português normal o que quer</p></div>
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">&#9881;</div><p style="font-size:12px;color:var(--t3)"><strong style="color:var(--t1)">Ele constrói</strong><br>escreve o código, cria os arquivos</p></div>
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">&#127891;</div><p style="font-size:12px;color:var(--t3)"><strong style="color:var(--t1)">Você aprende</strong><br>ele explica o que fez e por quê</p></div>
+    </div>
+  </div>
+
+  <!-- Exemplo real de conversa -->
+  <div class="sh">Como é uma conversa real</div>
+  <p style="font-size:13px;color:var(--t3);margin-bottom:16px">Aqui está um exemplo de como você vai interagir com o Claude Code no dia a dia:</p>
+
+  <div class="chat">
+    <div class="chat-label">Exemplo: criando um site</div>
+    <div class="bubble bubble-user"><span class="bubble-label">Você</span>Quero criar um site de portfolio para mostrar meus projetos de marketing</div>
+    <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Ótimo! Vou te ajudar a criar seu portfolio. Primeiro, preciso entender o que você quer. Me responde:<br><br>1. Quais seções quer no site? (sobre mim, projetos, contato...)<br>2. Qual tom visual? (profissional, minimalista, colorido...)<br>3. Tem algum site que você gosta como referência?</div>
+    <div class="bubble bubble-user"><span class="bubble-label">Você</span>Quero: sobre mim, projetos, depoimentos e contato. Tom profissional e moderno.</div>
+    <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Perfeito! Vou criar um site com essas 4 seções. Vou usar HTML + CSS em um arquivo único (significa que tudo fica num arquivo só, sem complicação). O design vai ser dark theme com tons profissionais.<br><br>Criando o arquivo index.html... &#9989; Pronto!<br><br>Para ver o resultado, clique duas vezes no arquivo index.html e ele abre no navegador. Quer que eu explique como funciona cada parte do código?</div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-label">Exemplo: coletando dados</div>
+    <div class="bubble bubble-user"><span class="bubble-label">Você</span>Preciso coletar os títulos das últimas notícias sobre sustentabilidade do site G1</div>
+    <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Vou criar um script em Python (uma linguagem de programação) que faz isso automaticamente. Antes de começar, deixa eu verificar se o site permite coleta de dados... &#9989; Permitido.<br><br>O script vai:<br>1. Acessar a página do G1<br>2. Encontrar os títulos das notícias<br>3. Salvar tudo numa planilha (CSV)<br><br>Posso prosseguir?</div>
+    <div class="bubble bubble-user"><span class="bubble-label">Você</span>Sim!</div>
+    <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>&#9989; Pronto! Coletei 15 títulos e salvei em saida/noticias_sustentabilidade.csv. Você pode abrir esse arquivo no Excel ou Google Planilhas. Quer ver uma prévia dos dados?</div>
+  </div>
+
+  <!-- O que você pode fazer -->
+  <div class="sh">O que você pode fazer</div>
+  <div class="g3">
+    <div class="card" style="padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">&#127912;</div>
+      <div style="font-family:var(--f-d);font-weight:700;color:var(--t1);margin-bottom:8px">Criar</div>
+      <p style="font-size:12px;color:var(--t3)">Sites, artigos científicos, roteiros de vídeo, conteúdo para redes sociais, landing pages, dashboards</p>
+    </div>
+    <div class="card" style="padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">&#9881;</div>
+      <div style="font-family:var(--f-d);font-weight:700;color:var(--t1);margin-bottom:8px">Automatizar</div>
+      <p style="font-size:12px;color:var(--t3)">Scraping de dados, análises com gráficos, relatórios, publicações em redes, monitoramento de notícias</p>
+    </div>
+    <div class="card" style="padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">&#127891;</div>
+      <div style="font-family:var(--f-d);font-weight:700;color:var(--t1);margin-bottom:8px">Aprender</div>
+      <p style="font-size:12px;color:var(--t3)">Programação, IA, Python, HTML/CSS — no seu ritmo, com explicações claras e analogias do dia a dia</p>
+    </div>
+  </div>
+
+  <!-- Próximos passos -->
+  <div class="sh">Seus primeiros passos</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-title">Abra o Claude Code e digite /começar</div><div class="step-desc">Ele vai se apresentar, mostrar o que você pode fazer, e perguntar o que quer criar hoje. É seu ponto de partida.</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-title">Crie algo simples primeiro</div><div class="step-desc">Sugestão: comece com <strong style="color:var(--au1)">/criar-site</strong> e faça um portfolio pessoal. É rápido, visual, e você vê o resultado na hora abrindo no navegador.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-title">Use /explicar quando tiver dúvida</div><div class="step-desc">Se o Claude fizer algo e você não entender, diga "explica o que você fez" ou use o comando <strong style="color:var(--au1)">/explicar</strong>. Ele foi configurado pra ensinar, não só executar.</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-title">Salve seu progresso com /commit</div><div class="step-desc">É como dar Ctrl+S no projeto inteiro. Se algo der errado depois, você volta pro ponto que funcionava. Faça isso sempre que algo estiver bom.</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-title">Conecte Google Drive e Gmail</div><div class="step-desc">Diga ao Claude: "Conectar meu Google Drive". Isso permite que ele leia seus documentos, crie arquivos e envie emails direto do Claude Code.</div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-title">Explore as abas deste manual</div><div class="step-desc">Cada aba cobre uma parte: o que foi instalado, seus comandos, dicas, agentes inteligentes, ideias de projetos, e como economizar.</div></div>
+  </div>
+
+  <!-- FAQ Início -->
+  <div class="sh">Perguntas frequentes</div>
+  <div class="faq">
+    <div class="fi"><button class="fq" onclick="tf(this)">Preciso saber programar pra usar? <span class="ficon">+</span></button><div class="fa">Não! O Claude Code foi configurado especialmente pra você. Ele escreve todo o código, explica o que fez, e você só precisa dizer o que quer em português normal. Com o tempo, você vai começar a entender o que ele faz — e isso é aprender programação naturalmente.</div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">E se eu fizer algo errado? <span class="ficon">+</span></button><div class="fa">Seu ambiente tem 13 proteções (hooks) ativas. O Claude nunca vai deletar seus arquivos, instalar pacotes desconhecidos ou executar comandos perigosos sem te avisar primeiro. Se algo der errado, você pode voltar ao ponto anterior com /commit (é como Ctrl+Z do projeto inteiro).</div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quanto custa usar? <span class="ficon">+</span></button><div class="fa">O Claude Code consome "tokens" (créditos) a cada conversa. Conversas curtas e focadas gastam menos. Veja a aba "Economia" pra dicas de como ser eficiente. Pedidos claros e comandos prontos como /criar-site são mais baratos que prompts vagos.</div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Posso usar no celular? <span class="ficon">+</span></button><div class="fa">O Claude Code funciona no terminal do computador (Windows, Mac ou Linux). Não tem versão mobile. Mas tudo que você criar (sites, scripts, artigos) pode ser acessado de qualquer dispositivo depois.</div></div>
+  </div>
+</div>
+</div>
+
+
+<!-- ==================== TAB 2: INSTALADO ==================== -->
+<div class="page" id="page-instalado">
+<div class="W">
+  <div>
+    <div class="ey">Relatório de instalação</div>
+    <h1 class="DH">O que está<br><em>instalado</em></h1>
+    <p class="dl">Tudo que foi configurado no seu Claude Code. Cada item tem uma função específica — nada está ali à toa.</p>
+  </div>
+
+  <div class="sh" style="margin-top:0">Plugins ativos <span class="badge b-ok">7 instalados</span></div>
+  <p style="font-size:13px;color:var(--t3);margin-bottom:24px">Plugins são como "superpoderes" que ampliam o que o Claude sabe fazer. Cada um adiciona uma capacidade que ele não tem por padrão.</p>
+
+  <div class="card" style="padding:24px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="plg-dot" style="background:var(--sup);width:12px;height:12px"></div><div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1)">Superpowers</div></div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Faz o Claude mudar a forma de pensar dependendo do que você pede. Se está debugando um erro, ele ativa modo investigativo. Se está criando algo novo, ativa modo criativo. Se está escrevendo testes, ativa modo metódico. Tudo automático.</p>
+    <div style="font-family:var(--f-m);font-size:11px;color:var(--t3)">&#9989; Ativa sozinho, sem comando</div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="plg-dot" style="background:var(--plg);width:12px;height:12px"></div><div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1)">Learning Output Style</div></div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">O plugin mais importante pra você. Em vez de o Claude fazer tudo sozinho, ele para em pontos importantes e pede pra você participar. Explica alternativas, mostra trade-offs, e te ensina enquanto constrói. É como ter um professor particular de programação.</p>
+    <div class="chat" style="margin-top:12px;margin-bottom:0">
+      <div class="chat-label">Exemplo do Learning Output</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Aqui temos duas opções para organizar os dados: uma lista simples ou uma tabela. A lista é mais rápida de fazer, mas a tabela permite filtrar e ordenar. Qual você prefere?</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="plg-dot" style="background:var(--plg);width:12px;height:12px"></div><div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1)">Frontend Design</div></div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Quando você pede pra criar um site, esse plugin faz o resultado parecer feito por um designer profissional. Escolhe fontes com personalidade, paletas de cores ousadas, animações elegantes. Nada de visual "genérico de IA".</p>
+    <div style="font-family:var(--f-m);font-size:11px;color:var(--t3)">&#9989; Ativa automaticamente ao criar frontend</div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="plg-dot" style="background:var(--plg);width:12px;height:12px"></div><div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1)">Hookify</div></div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Cria regras de proteção usando português normal. Exemplo: diga <strong style="color:var(--au1)">/hookify Bloquear rm -rf</strong> e ele cria automaticamente uma barreira que impede esse comando perigoso. Você pode criar quantas regras quiser.</p>
+    <div class="chat" style="margin-top:12px;margin-bottom:0">
+      <div class="chat-label">Exemplo</div>
+      <div class="bubble bubble-user"><span class="bubble-label">Você</span>/hookify Avisar quando instalar pacotes novos</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>&#9989; Regra criada! Agora, sempre que eu tentar instalar um pacote, você será avisada antes.</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px">Claude MD Management</div>
+      <p style="font-size:12px;color:var(--t3)">Mantém o "manual interno" do Claude atualizado. Captura aprendizados das sessões e sugere melhorias.</p>
+      <div style="font-family:var(--f-m);font-size:11px;color:var(--au1);margin-top:8px">Comando: /revise-claude-md</div>
+    </div>
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px">Commit Commands</div>
+      <p style="font-size:12px;color:var(--t3)">Salvar progresso normalmente requer 3-4 comandos. Com este plugin: <strong style="color:var(--au1)">/commit</strong> salva tudo. Um comando em vez de quatro.</p>
+    </div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="plg-dot" style="background:var(--plg);width:12px;height:12px"></div><div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1)">Claude-Mem</div></div>
+    <p style="font-size:13px;color:var(--t2)">Memória persistente entre sessões. Quando você corrige o Claude ("não, prefiro assim"), ele guarda e lembra na próxima vez. Também lembra decisões, preferências, e o contexto do que vocês estavam fazendo.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sh">Sistemas principais <span class="badge b-ok">2</span></div>
+
+  <div class="card" style="padding:24px;border-left:3px solid var(--gsd)">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:8px">GSD — Get Shit Done <span style="font-family:var(--f-m);font-size:11px;color:var(--gsd)">73 skills</span></div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Quando um projeto é grande demais pra fazer numa conversa só, o GSD divide em fases, cria um plano, executa cada fase com agentes paralelos, e valida antes de avançar. É como um gerente de projeto que organiza tudo.</p>
+    <p style="font-size:12px;color:var(--t3)">Mais úteis: <strong style="color:var(--au1)">/gsd-new-project</strong>, <strong style="color:var(--au1)">/gsd-next</strong>, <strong style="color:var(--au1)">/gsd-fast</strong></p>
+  </div>
+
+  <div class="card" style="padding:24px;border-left:3px solid var(--gsp)">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:8px">GSP — Get Shit Pretty <span style="font-family:var(--f-m);font-size:11px;color:var(--gsp)">34 skills</span></div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Cria identidade visual consistente: cores, fontes, espaçamentos, componentes. Cada página parece que foi feita pela mesma pessoa, não por 10 designers diferentes.</p>
+    <p style="font-size:12px;color:var(--t3)">Comando: <strong style="color:var(--au1)">/gsp-start</strong></p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sh">Regras de comportamento <span class="badge b-ok">5</span></div>
+  <div class="tip"><div class="tip-title">segurança-básica</div><div class="tip-text">Nunca deletar sem perguntar. Nunca expor senhas. Nunca instalar pacotes sem explicar. Sempre backup antes de alterar dados.</div></div>
+  <div class="tip"><div class="tip-title">git-básico</div><div class="tip-text">Salvar com mensagens claras em português. Nunca forçar alterações destrutivas. Verificar o que vai ser salvo antes de confirmar.</div></div>
+  <div class="tip"><div class="tip-title">python-iniciante</div><div class="tip-text">Código comentado. Nomes descritivos (lista_clientes em vez de x). Erros nunca silenciados.</div></div>
+  <div class="tip"><div class="tip-title">frontend-sites</div><div class="tip-text">Sites responsivos (celular + computador). HTML semântico. Acessíveis e com contraste adequado.</div></div>
+  <div class="tip"><div class="tip-title">qualidade-código</div><div class="tip-text">Arquivos organizados em pastas. Funções pequenas. Checklist: roda sem erros? Nomes fazem sentido? README explica?</div></div>
+
+  <div class="divider"></div>
+
+  <div class="sh">Memória pré-configurada <span class="badge b-ok">6</span></div>
+  <p style="font-size:13px;color:var(--t3);margin-bottom:16px">O Claude já sabe essas coisas sobre você. Não precisa repetir toda vez.</p>
+  <div class="card" style="padding:16px 24px">
+    <div class="plg-row"><div class="plg-dot" style="background:var(--au)"></div><div class="plg-name">Seu perfil</div><div class="plg-desc">Marketing digital, conteúdo científico, análise de dados, roteiros. Experiência zero — aprendendo.</div></div>
+    <div class="plg-row"><div class="plg-dot" style="background:var(--au)"></div><div class="plg-name">Comunicação</div><div class="plg-desc">Sempre português. Explicar termos técnicos. Nunca assumir conhecimento prévio.</div></div>
+    <div class="plg-row"><div class="plg-dot" style="background:var(--au)"></div><div class="plg-name">Modo ensino</div><div class="plg-desc">Comentar código, sugerir aprendizado, analogias (variável = caixa, função = receita).</div></div>
+    <div class="plg-row"><div class="plg-dot" style="background:var(--au)"></div><div class="plg-name">Segurança</div><div class="plg-desc">Confirmar antes de deletar. Explicar riscos. Nunca instalar sem explicar.</div></div>
+    <div class="plg-row"><div class="plg-dot" style="background:var(--au)"></div><div class="plg-name">Ferramentas</div><div class="plg-desc">VS Code, GitHub, Google Drive, Gmail, Windows 11.</div></div>
+    <div class="plg-row"><div class="plg-dot" style="background:var(--au)"></div><div class="plg-name">Projetos</div><div class="plg-desc">Registro central de projetos. Começa vazio, cresce com você.</div></div>
+  </div>
+
+  <div class="alert alert-warn">
+    <div class="alert-label">13 hooks de proteção ativos</div>
+    <p style="font-size:13px;color:var(--t2)">Antes de deletar, instalar ou executar algo perigoso, o Claude para e pede confirmação. Se tentar algo proibido (como rm -rf), o sistema bloqueia automaticamente. Você pode criar novas regras com <strong style="color:var(--au1)">/hookify</strong>.</p>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 3: COMANDOS ==================== -->
+<div class="page" id="page-comandos">
+<div class="W">
+  <div>
+    <div class="ey">Seus atalhos</div>
+    <h1 class="DH">12 comandos<br><em>prontos pra usar</em></h1>
+    <p class="dl">Digite o comando no Claude Code e ele guia você passo a passo. Cada comando já tem a estrutura pronta — você só responde as perguntas.</p>
+  </div>
+
+  <div class="sh" style="margin-top:0;color:var(--plg)">Criar</div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">/novo-projeto</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Wizard guiado pra criar um projeto do zero. Pergunta o que você quer, recomenda a melhor tecnologia pra sua necessidade, e monta toda a estrutura de pastas e arquivos.</p>
+    <div class="chat" style="margin-bottom:0">
+      <div class="chat-label">Exemplo</div>
+      <div class="bubble bubble-user"><span class="bubble-label">Você</span>/novo-projeto</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>O que você quer criar? Descreva em uma frase.</div>
+      <div class="bubble bubble-user"><span class="bubble-label">Você</span>Um site pra divulgar minha pesquisa sobre sustentabilidade</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Recomendo: HTML + CSS + JS (arquivo único, sem complicação). Vou criar a pasta, os arquivos iniciais, e um README explicando o projeto. Posso prosseguir?</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">/criar-site</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Cria um site ou landing page completo. Pergunta objetivo, tom visual e seções. Gera arquivo HTML único, responsivo, com design profissional. Pronto pra publicar no Vercel gratuitamente.</p>
+    <div class="chat" style="margin-bottom:0">
+      <div class="chat-label">Resultado típico</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>&#9989; Site criado! Arquivo: index.html (42KB)<br><br>Seções: Início, Sobre, Projetos, Contato<br>Design: dark theme, profissional, responsivo<br>Fontes: Syne + DM Sans<br><br>Para ver: clique duas vezes no arquivo index.html<br>Para publicar: posso configurar o Vercel pra você</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">/criar-artigo</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Estrutura artigo científico: ABNT, APA, Vancouver ou livre. Gera seções (Resumo, Introdução, Metodologia, Resultados, Conclusão), ajuda na escrita, formata citações. Nunca inventa dados.</p>
+    <div class="chat" style="margin-bottom:0">
+      <div class="chat-label">Exemplo</div>
+      <div class="bubble bubble-user"><span class="bubble-label">Você</span>/criar-artigo</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Qual o tema do artigo?</div>
+      <div class="bubble bubble-user"><span class="bubble-label">Você</span>Impacto das redes sociais na divulgação científica</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Qual o formato? ABNT, APA, Vancouver, ou livre?</div>
+      <div class="bubble bubble-user"><span class="bubble-label">Você</span>ABNT</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Vou montar a estrutura completa em ABNT com: Resumo, Palavras-chave, Introdução (contextualização + problema + objetivo + justificativa), Referencial Teórico, Metodologia, Resultados e Discussão, Considerações Finais, Referências. Posso começar?</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">/criar-roteiro</div>
+    <p style="font-size:13px;color:var(--t2)">Roteiro de vídeo para YouTube, Instagram, TikTok ou LinkedIn. Estrutura: gancho, introdução, desenvolvimento, conclusão, CTA. Com notas de produção (thumbnail, título, descrição, tags).</p>
+  </div>
+
+  <div class="sh" style="color:var(--sup)">Automatizar</div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">/scraping</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Coleta dados de sites automaticamente. Antes de começar, verifica se o site permite (robots.txt), avisa sobre LGPD se tiver dados pessoais, e respeita limites de requisição. Salva em CSV ou Excel.</p>
+    <div class="chat" style="margin-bottom:0">
+      <div class="chat-label">Exemplo</div>
+      <div class="bubble bubble-user"><span class="bubble-label">Você</span>Quero coletar os preços de notebooks no site X</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Deixa eu verificar se o site permite coleta... &#9989; Permitido.<br><br>Vou criar um script que:<br>1. Acessa cada página de produto<br>2. Extrai nome, preço e link<br>3. Espera 1 segundo entre requisições (pra não sobrecarregar)<br>4. Salva tudo em saída/precos_notebooks.csv<br><br>Posso prosseguir?</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">/analisar-dados</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Analisa seus dados com gráficos. Carrega CSV ou Excel, mostra prévia, limpa dados problemáticos, gera análises (média, tendência, comparação) e visualizações. Tudo com eixos em português.</p>
+    <div class="chat" style="margin-bottom:0">
+      <div class="chat-label">Resultado típico</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Claude</span>Seus dados: 1.245 linhas, 8 colunas.<br>Encontrei 23 valores vazios na coluna "cidade" — removi.<br><br>Análise:<br>- Média de vendas: R$ 3.450/mês<br>- Melhor mês: Dezembro (R$ 8.200)<br>- Tendência: crescimento de 12% nos últimos 6 meses<br><br>Gráfico salvo em: saída/vendas_mensal.png</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">/postar-conteúdo</div>
+    <p style="font-size:13px;color:var(--t2)">Gera conteúdo adaptado por plataforma a partir de um tema. Instagram (carrossel com slides), LinkedIn (post profissional), Twitter (thread), TikTok/Reels (roteiro curto). Inclui hashtags e sugestão de horário.</p>
+  </div>
+
+  <div class="sh" style="color:var(--gsd)">Gerenciar</div>
+  <div class="g2">
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">/iniciar</div>
+      <p style="font-size:12px;color:var(--t3)">Começa sessão de trabalho. Mostra resumo do projeto, o que mudou desde a última vez, e sugere o próximo passo. Não muda nada — só lê e reporta.</p>
+    </div>
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">/review</div>
+      <p style="font-size:12px;color:var(--t3)">Revisa organização, segurança, código e documentação do projeto. Aponta problemas sem corrigir nada. Linguagem encorajadora.</p>
+    </div>
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">/explicar</div>
+      <p style="font-size:12px;color:var(--t3)">Explica qualquer código, conceito ou termo em português simples. Usa analogias: variável = caixa, função = receita, API = garçom.</p>
+    </div>
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">/commit</div>
+      <p style="font-size:12px;color:var(--t3)">Salva seu progresso no Git. É como Ctrl+S do projeto inteiro. Se algo der errado depois, você volta pro ponto que funcionava.</p>
+    </div>
+  </div>
+
+  <div class="sh" style="color:var(--au)">Primeiros passos</div>
+  <div class="g2">
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">/começar</div>
+      <p style="font-size:12px;color:var(--t3)">Seu primeiro comando. O Claude se apresenta, mostra todos os comandos disponíveis, e pergunta o que você quer fazer hoje.</p>
+    </div>
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">/ajuda</div>
+      <p style="font-size:12px;color:var(--t3)">Lista todos os comandos organizados por categoria. Sempre disponível quando você esquecer um nome.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sh">Comandos por área</div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Área</th><th>Comandos recomendados</th><th>O que vai usar</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--t1)">Marketing digital</td><td>/postar-conteúdo, /criar-site, /scraping</td><td>HTML/CSS/JS, Python</td></tr>
+        <tr><td style="color:var(--t1)">Conteúdo científico</td><td>/criar-artigo, /analisar-dados, /explicar</td><td>Python, pandas</td></tr>
+        <tr><td style="color:var(--t1)">Vídeos e roteiros</td><td>/criar-roteiro, /postar-conteúdo</td><td>Markdown</td></tr>
+        <tr><td style="color:var(--t1)">Análise de dados</td><td>/analisar-dados, /scraping</td><td>Python, matplotlib</td></tr>
+        <tr><td style="color:var(--t1)">Sites e aplicativos</td><td>/criar-site, /novo-projeto, /gsp-start</td><td>HTML/CSS/JS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 4: DICAS ==================== -->
+<div class="page" id="page-dicas">
+<div class="W">
+  <div>
+    <div class="ey">Para quem está começando</div>
+    <h1 class="DH">10 dicas<br><em>essenciais</em></h1>
+    <p class="dl">Tudo que você precisa saber pra usar o Claude Code com confiança. Com exemplos reais de cada situação.</p>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">1. Você não precisa saber programar</div>
+    <div class="tip-text">O Claude escreve todo o código por você. Você só precisa dizer o que quer em português normal. Com o tempo, lendo o que ele faz, você vai começar a entender — e isso é aprender programação naturalmente, sem pressão.</div>
+    <div class="cmp" style="margin-top:16px">
+      <div class="cmp-bad"><div class="cmp-h">Você não precisa dizer</div><div class="cmp-text">"Cria um arquivo HTML5 com meta viewport, link para Google Fonts, CSS custom properties e JavaScript vanilla com event listeners"</div></div>
+      <div class="cmp-good"><div class="cmp-h">Pode dizer simplesmente</div><div class="cmp-text">"Cria um site bonito pra mostrar meu trabalho de marketing, com seções sobre mim e projetos"</div></div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">2. Use os comandos prontos</div>
+    <div class="tip-text">Em vez de descrever tudo do zero, use /criar-site, /criar-artigo, /scraping. Eles já têm toda a estrutura e vão te guiar com perguntas simples. É mais rápido e gasta menos tokens.</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">3. Uma coisa de cada vez</div>
+    <div class="tip-text">Não peça tudo junto ("faz o site, o banco de dados e o app mobile"). Faça uma coisa, teste, confirme que funciona, depois passe pra próxima. Projetos grandes usam /gsd-new-project que divide tudo em fases automaticamente.</div>
+    <div class="cmp" style="margin-top:16px">
+      <div class="cmp-bad"><div class="cmp-h">Evite</div><div class="cmp-text">"Cria o site, faz scraping de dados, analisa tudo e gera um relatório de uma vez"</div></div>
+      <div class="cmp-good"><div class="cmp-h">Prefira</div><div class="cmp-text">"Primeiro vamos criar o site. Depois, numa nova sessão, fazemos o scraping."</div></div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">4. Salve sempre com /commit</div>
+    <div class="tip-text">É como Ctrl+S do projeto inteiro. Se algo der errado depois, você volta pro ponto que funcionava. Regra de ouro: se algo está funcionando, salve antes de mudar.</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">5. Pergunte quando não entender</div>
+    <div class="tip-text">O Claude foi configurado pra ensinar, não só executar. Diga "explica o que você fez" ou use /explicar. Ele vai explicar com analogias do dia a dia — sem jargão técnico.</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">6. Não tenha medo de errar</div>
+    <div class="tip-text">13 hooks de proteção ativos. O Claude avisa antes de qualquer ação arriscada e pede confirmação. Se ele tentar algo proibido, o sistema bloqueia automaticamente. Você está segura.</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">7. Conversas curtas economizam</div>
+    <div class="tip-text">Terminou uma tarefa? Abra nova sessão pra próxima. Sua memória e preferências ficam salvas entre sessões. Conversas longas (30+ mensagens) consomem muitos tokens.</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">8. Fale naturalmente</div>
+    <div class="tip-text">"Faz um gráfico de barras com esses dados" funciona perfeitamente. Não precisa ser formal, técnica ou precisa. O Claude entende português coloquial.</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">9. Teste antes de publicar</div>
+    <div class="tip-text">Criou site? Abra no navegador e veja em diferentes telas. Script? Rode e confira o resultado. Artigo? Leia do início ao fim. O Claude ajuda, mas você decide o que é bom.</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">10. O Claude aprende com você</div>
+    <div class="tip-text">Quando você corrige ("não, quero assim"), ele lembra pra próxima vez. Isso fica salvo na memória. Quanto mais vocês trabalham juntos, melhor ele entende seu estilo e preferências.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sh">Glossário de analogias</div>
+  <p style="font-size:13px;color:var(--t3);margin-bottom:24px">Quando o Claude usar termos técnicos, pense assim:</p>
+  <div class="g2">
+    <div class="cmd"><div class="cmd-name">Variável</div><div class="cmd-desc">Caixa com etiqueta que guarda um valor. Ex: "nome = Rosa" é uma caixa chamada "nome" com "Rosa" dentro.</div></div>
+    <div class="cmd"><div class="cmd-name">Função</div><div class="cmd-desc">Receita de bolo: recebe ingredientes, segue passos, entrega resultado. Pode ser usada várias vezes.</div></div>
+    <div class="cmd"><div class="cmd-name">Loop (laço)</div><div class="cmd-desc">Repetir uma tarefa até terminar a lista. Como ler cada email da caixa de entrada um por um.</div></div>
+    <div class="cmd"><div class="cmd-name">If/Else (condição)</div><div class="cmd-desc">Decisão: se chover, leve guarda-chuva; senão, leve óculos de sol.</div></div>
+    <div class="cmd"><div class="cmd-name">API</div><div class="cmd-desc">Garçom do restaurante: você pede (requisição), ele vai à cozinha (servidor), e traz o prato (resposta).</div></div>
+    <div class="cmd"><div class="cmd-name">Banco de dados</div><div class="cmd-desc">Planilha gigante e organizada. Cada tabela é uma aba, cada linha é um registro.</div></div>
+    <div class="cmd"><div class="cmd-name">Git / Commit</div><div class="cmd-desc">Ctrl+Z infinito do seu projeto. Cada commit é um ponto de salvamento que você pode voltar.</div></div>
+    <div class="cmd"><div class="cmd-name">Deploy</div><div class="cmd-desc">Colocar seu site no ar pra todo mundo ver. Como publicar um post — antes só você via, depois todos veem.</div></div>
+    <div class="cmd"><div class="cmd-name">Terminal</div><div class="cmd-desc">A tela preta onde você digita comandos. É o "controle remoto" do computador por texto.</div></div>
+    <div class="cmd"><div class="cmd-name">Script</div><div class="cmd-desc">Uma lista de instruções que o computador segue automaticamente. Como uma macro do Excel, mas mais poderosa.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 5: AGENTES ==================== -->
+<div class="page" id="page-agentes">
+<div class="W">
+  <div>
+    <div class="ey">Automação inteligente</div>
+    <h1 class="DH">Agentes que podemos<br><em>construir pra você</em></h1>
+    <p class="dl">Agentes são assistentes especializados que fazem várias coisas ao mesmo tempo. Você pede uma vez, eles orquestram tudo em paralelo. Pense neles como uma equipe de trabalho.</p>
+  </div>
+
+  <div class="alert alert-ok">
+    <div class="alert-label">Como funcionam</div>
+    <p style="font-size:13px;color:var(--t2)">Diferente dos comandos (que fazem uma coisa por vez), agentes dividem o trabalho entre vários "subagentes" que trabalham ao mesmo tempo. Exemplo: enquanto um pesquisa referências, outro escreve o texto, e outro formata as citações.</p>
+  </div>
+
+  <div class="agent" style="border-left:3px solid var(--gsp)">
+    <div class="agent-head"><span class="agent-num" style="color:var(--gsp)">01</span><div><div class="agent-title">Content Factory</div><div class="agent-sub">Multi-plataforma em paralelo</div></div></div>
+    <div class="agent-desc">Você dá um tema ou artigo. O agente gera simultaneamente: carrossel pro Instagram, post pro LinkedIn, thread pro Twitter, e roteiro de reels. Cada peça adaptada ao tom e formato da plataforma. Em vez de fazer 4 posts manualmente, sai tudo de uma vez.</div>
+    <div class="agent-flow">Tema → [Instagram + LinkedIn + Twitter + Reels] → Revisão → Pronto</div>
+    <div class="chat" style="margin-top:16px">
+      <div class="chat-label">Cenário real</div>
+      <div class="bubble bubble-user"><span class="bubble-label">Você</span>Acabei de publicar um artigo sobre microplásticos nos oceanos. Preciso divulgar nas redes.</div>
+      <div class="bubble bubble-ai"><span class="bubble-label">Content Factory</span>Gerando 4 peças em paralelo...<br><br>&#9989; Instagram: carrossel de 8 slides com dados visuais<br>&#9989; LinkedIn: post profissional com 5 parágrafos e CTA<br>&#9989; Twitter: thread de 7 tweets com dados impactantes<br>&#9989; Reels: roteiro de 45s com gancho + 3 dados + CTA<br><br>Todos adaptados ao tom de cada plataforma. Quer revisar?</div>
+    </div>
+    <div class="agent-tags" style="margin-top:12px"><span class="tag" style="background:var(--gsp-bg);color:var(--gsp);border:1px solid var(--gsp-b)">Marketing</span><span class="tag" style="background:var(--gsp-bg);color:var(--gsp);border:1px solid var(--gsp-b)">Conteúdo</span><span class="tag" style="background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-b)">Economia: alto</span></div>
+  </div>
+
+  <div class="agent" style="border-left:3px solid var(--gsd)">
+    <div class="agent-head"><span class="agent-num" style="color:var(--gsd)">02</span><div><div class="agent-title">Research &amp; Write</div><div class="agent-sub">Pesquisa + artigo científico</div></div></div>
+    <div class="agent-desc">Você dá o tema. O agente pesquisa fontes em paralelo, coleta dados relevantes, analisa tendências, e monta a estrutura do artigo com referências. Você revisa e ajusta — ele faz o trabalho pesado da pesquisa.</div>
+    <div class="agent-flow">Tema → [Pesquisa fontes + Coleta dados + Analisa tendências] → Estrutura artigo → Revisão</div>
+    <div class="agent-tags"><span class="tag" style="background:var(--gsd-bg);color:var(--gsd);border:1px solid var(--gsd-b)">Ciência</span><span class="tag" style="background:var(--gsd-bg);color:var(--gsd);border:1px solid var(--gsd-b)">Artigos</span><span class="tag" style="background:var(--sup-bg);color:var(--sup);border:1px solid var(--sup-b)">Economia: médio</span></div>
+  </div>
+
+  <div class="agent" style="border-left:3px solid var(--sup)">
+    <div class="agent-head"><span class="agent-num" style="color:var(--sup)">03</span><div><div class="agent-title">Data Scout</div><div class="agent-sub">Scraping + análise + relatório</div></div></div>
+    <div class="agent-desc">Pipeline completo de dados. Você indica as fontes. O agente coleta, limpa, analisa, gera gráficos e monta relatório pronto pra apresentar. Do dado bruto ao relatório final em um comando.</div>
+    <div class="agent-flow">Fontes → Scraping → Limpeza → Análise → Gráficos → Relatório</div>
+    <div class="agent-tags"><span class="tag" style="background:var(--sup-bg);color:var(--sup);border:1px solid var(--sup-b)">Dados</span><span class="tag" style="background:var(--sup-bg);color:var(--sup);border:1px solid var(--sup-b)">Scraping</span><span class="tag" style="background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-b)">Economia: alto</span></div>
+  </div>
+
+  <div class="agent" style="border-left:3px solid var(--plg)">
+    <div class="agent-head"><span class="agent-num" style="color:var(--plg)">04</span><div><div class="agent-title">Site Builder Pro</div><div class="agent-sub">Design + código + review</div></div></div>
+    <div class="agent-desc">Cria sites profissionais do zero com equipe de subagentes. Um pesquisa referências de design, outro escreve HTML/CSS, outro revisa acessibilidade e responsividade. Resultado pronto pra publicar.</div>
+    <div class="agent-flow">Brief → [Pesquisa design + Escreve HTML/CSS + Review A11y] → Site pronto</div>
+    <div class="agent-tags"><span class="tag" style="background:var(--plg-bg);color:var(--plg);border:1px solid var(--plg-b)">Sites</span><span class="tag" style="background:var(--plg-bg);color:var(--plg);border:1px solid var(--plg-b)">Design</span><span class="tag" style="background:var(--sup-bg);color:var(--sup);border:1px solid var(--sup-b)">Economia: médio</span></div>
+  </div>
+
+  <div class="agent" style="border-left:3px solid var(--au)">
+    <div class="agent-head"><span class="agent-num" style="color:var(--au)">05</span><div><div class="agent-title">Trend Watcher</div><div class="agent-sub">Monitoramento + sugestões</div></div></div>
+    <div class="agent-desc">Monitora notícias e tendências da sua área. Coleta de fontes que você escolhe, identifica temas em alta, e sugere conteúdo que você pode criar. Seu radar de oportunidades — roda diariamente se você quiser.</div>
+    <div class="agent-flow">Fontes favoritas → Coleta diária → Identifica tendências → Sugere conteúdo</div>
+    <div class="agent-tags"><span class="tag" style="background:var(--aubg);color:var(--au);border:1px solid rgba(217,168,50,.22)">Marketing</span><span class="tag" style="background:var(--aubg);color:var(--au);border:1px solid rgba(217,168,50,.22)">Notícias</span><span class="tag" style="background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-b)">Economia: alto</span></div>
+  </div>
+
+  <div class="alert alert-warn">
+    <div class="alert-label">Agentes vs Comandos — quando usar cada um</div>
+    <p style="font-size:13px;color:var(--t2)">Para tarefas simples (um site, um artigo, uma análise), use os 12 comandos — são mais rápidos e baratos. Agentes fazem sentido quando você precisa de várias coisas ao mesmo tempo (ex: gerar conteúdo pra 4 plataformas). Peça ao Otávio pra instalar os que te interessam.</p>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 6: PROJETOS ==================== -->
+<div class="page" id="page-projetos">
+<div class="W">
+  <div>
+    <div class="ey">Ideias personalizadas</div>
+    <h1 class="DH">Projetos que você<br><em>pode construir</em></h1>
+    <p class="dl">Do mais simples ao mais ambicioso. Todos baseados nas suas áreas: marketing, ciência, conteúdo e dados. Cada projeto inclui o que você vai aprender e o comando pra começar.</p>
+  </div>
+
+  <div class="lvl" style="background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-b)">Comece por aqui — 15 a 30 minutos</div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">Portfólio pessoal</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Site com suas informações profissionais, projetos e contato. Dark theme, responsivo (funciona no celular), pronto pra publicar gratuitamente no Vercel. É o seu cartão de visitas digital.</p>
+    <p style="font-size:12px;color:var(--t3);margin-bottom:8px"><strong style="color:var(--t1)">O que você aprende:</strong> como sites funcionam (HTML = estrutura, CSS = visual, JS = interatividade)</p>
+    <div style="font-family:var(--f-m);font-size:11px;color:var(--au1)">/criar-site</div>
+  </div>
+
+  <div class="g2">
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">Gerador de posts</div>
+      <p style="font-size:12px;color:var(--t3);margin-bottom:8px">Cole o tema, receba conteúdo pra Instagram, LinkedIn e Twitter. Adaptado por plataforma.</p>
+      <p style="font-size:11px;color:var(--t4)"><strong>Aprende:</strong> como adaptar linguagem por audiência</p>
+      <div style="font-family:var(--f-m);font-size:11px;color:var(--au1);margin-top:8px">/postar-conteúdo</div>
+    </div>
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">Coletor de notícias</div>
+      <p style="font-size:12px;color:var(--t3);margin-bottom:8px">Script que coleta títulos e links de sites da sua área. Salva em planilha que abre no Excel.</p>
+      <p style="font-size:11px;color:var(--t4)"><strong>Aprende:</strong> como Python acessa sites e extrai dados</p>
+      <div style="font-family:var(--f-m);font-size:11px;color:var(--au1);margin-top:8px">/scraping</div>
+    </div>
+  </div>
+
+  <div class="lvl" style="background:var(--sup-bg);color:var(--sup);border:1px solid var(--sup-b);margin-top:32px">Intermediário — 1 a 3 horas</div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">Dashboard de dados científicos</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Página web interativa que mostra seus dados em gráficos, com filtros por período e categoria. Você carrega um CSV e o Claude transforma em visualizações bonitas e informativas.</p>
+    <p style="font-size:12px;color:var(--t3);margin-bottom:8px"><strong style="color:var(--t1)">O que você aprende:</strong> análise de dados com pandas, criação de gráficos, e como integrar dados com um site</p>
+    <div style="font-family:var(--f-m);font-size:11px;color:var(--au1)">/analisar-dados + /criar-site</div>
+  </div>
+
+  <div class="g2">
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">Calendário editorial</div>
+      <p style="font-size:12px;color:var(--t3);margin-bottom:8px">App web que organiza seus posts por plataforma, data e status. Com preview do conteúdo.</p>
+      <p style="font-size:11px;color:var(--t4)"><strong>Aprende:</strong> como apps web funcionam, CRUD básico</p>
+      <div style="font-family:var(--f-m);font-size:11px;color:var(--au1);margin-top:8px">/novo-projeto</div>
+    </div>
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">Monitor de tendências</div>
+      <p style="font-size:12px;color:var(--t3);margin-bottom:8px">Script diário que coleta notícias da sua área e gera resumo com sugestões de conteúdo.</p>
+      <p style="font-size:11px;color:var(--t4)"><strong>Aprende:</strong> automação, agendamento, análise de texto</p>
+      <div style="font-family:var(--f-m);font-size:11px;color:var(--au1);margin-top:8px">/scraping + /postar-conteúdo</div>
+    </div>
+  </div>
+
+  <div class="lvl" style="background:var(--gsd-bg);color:var(--gsd);border:1px solid var(--gsd-b);margin-top:32px">Ambicioso — projetos de várias sessões</div>
+
+  <div class="card" style="padding:24px">
+    <div style="font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--t1);margin-bottom:4px">Plataforma de conteúdo científico</div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Hub completo: cria artigos, gera posts pra redes, agenda publicações, monitora performance. Seu centro de comando de conteúdo. O GSD divide isso em fases e vai construindo uma por uma.</p>
+    <p style="font-size:12px;color:var(--t3);margin-bottom:8px"><strong style="color:var(--t1)">O que você aprende:</strong> backend (como servidores funcionam), banco de dados, autenticação, APIs</p>
+    <div style="font-family:var(--f-m);font-size:11px;color:var(--au1)">/gsd-new-project</div>
+  </div>
+
+  <div class="g2">
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">Análise científica automatizada</div>
+      <p style="font-size:12px;color:var(--t3);margin-bottom:8px">Pipeline: dados brutos → análise estatística → gráficos → relatório completo com citações.</p>
+      <p style="font-size:11px;color:var(--t4)"><strong>Aprende:</strong> pipeline de dados, estatística, visualização</p>
+      <div style="font-family:var(--f-m);font-size:11px;color:var(--au1);margin-top:8px">/gsd-new-project</div>
+    </div>
+    <div class="card" style="padding:24px">
+      <div style="font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:4px">App de divulgação científica</div>
+      <p style="font-size:12px;color:var(--t3);margin-bottom:8px">Transforma artigos densos em infográficos, threads e vídeos curtos automaticamente.</p>
+      <p style="font-size:11px;color:var(--t4)"><strong>Aprende:</strong> design system, transformação de conteúdo</p>
+      <div style="font-family:var(--f-m);font-size:11px;color:var(--au1);margin-top:8px">/gsd-new-project + /gsp-start</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 7: ECONOMIA ==================== -->
+<div class="page" id="page-economia">
+<div class="W">
+  <div>
+    <div class="ey">Use com inteligência</div>
+    <h1 class="DH">Como<br><em>economizar</em></h1>
+    <p class="dl">Cada conversa consome tokens (créditos). Aqui está como ser eficiente sem perder qualidade — com exemplos de prompts bons e ruins.</p>
+  </div>
+
+  <div class="tip" style="border-left-color:var(--ok)">
+    <div class="tip-title">Pedidos claros e diretos</div>
+    <div class="tip-text">Quanto mais específico, menos o Claude precisa "adivinhar" e perguntar — e menos tokens gasta.</div>
+    <div class="cmp" style="margin-top:16px">
+      <div class="cmp-bad"><div class="cmp-h">Gasta mais</div><div class="cmp-text">"Me ajuda a fazer um site, quero que seja bonito, com várias coisas, talvez um portfolio ou algo assim..."</div></div>
+      <div class="cmp-good"><div class="cmp-h">Gasta menos</div><div class="cmp-text">"Cria um site de portfolio com 3 seções: início, projetos e contato. Tom profissional, dark theme."</div></div>
+    </div>
+  </div>
+
+  <div class="tip" style="border-left-color:var(--ok)">
+    <div class="tip-title">Use comandos prontos</div>
+    <div class="tip-text"><strong style="color:var(--au1)">/criar-site</strong> é mais eficiente que descrever do zero porque o comando já tem toda a estrutura. Você só responde as perguntas. Menos mensagens = menos tokens.</div>
+  </div>
+
+  <div class="tip" style="border-left-color:var(--ok)">
+    <div class="tip-title">Sessões curtas e focadas</div>
+    <div class="tip-text">Uma tarefa por conversa. Terminou o site? Feche e abra nova sessão pro artigo. Sua memória persiste entre sessões. Conversas longas (30+ mensagens) ficam pesadas e caras.</div>
+  </div>
+
+  <div class="tip" style="border-left-color:var(--ok)">
+    <div class="tip-title">Use /gsd-fast pra coisas simples</div>
+    <div class="tip-text">Para tarefas rápidas (ajustar cor, corrigir texto, renomear arquivo), <strong style="color:var(--au1)">/gsd-fast</strong> é mais leve que o workflow completo. Não precisa de plano e fases pra trocar uma cor.</div>
+  </div>
+
+  <div class="tip" style="border-left-color:var(--ok)">
+    <div class="tip-title">Evite "refaz tudo"</div>
+    <div class="tip-text">Em vez de "refaz o site", diga "muda a cor do fundo pra azul escuro e aumenta a fonte do título". Pedidos específicos gastam muito menos que reconstruções.</div>
+    <div class="cmp" style="margin-top:16px">
+      <div class="cmp-bad"><div class="cmp-h">Gasta muito</div><div class="cmp-text">"Não gostei. Refaz tudo diferente."</div></div>
+      <div class="cmp-good"><div class="cmp-h">Gasta pouco</div><div class="cmp-text">"Muda o fundo pra #1a1a2e e a fonte do título pra 48px."</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sh">Tabela de custo por ação</div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Ação</th><th>Custo</th><th>Alternativa econômica</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--t1)">Conversa longa (30+ mensagens)</td><td style="color:var(--err)">Alto</td><td>Fechar e abrir nova sessão</td></tr>
+        <tr><td style="color:var(--t1)">Pedir explicação de tudo</td><td style="color:var(--sup)">Médio</td><td>Usar /explicar só quando precisar</td></tr>
+        <tr><td style="color:var(--t1)">Agentes com subprocessos</td><td style="color:var(--sup)">Médio</td><td>Usar comandos simples quando possível</td></tr>
+        <tr><td style="color:var(--t1)">Pedidos vagos</td><td style="color:var(--sup)">Médio</td><td>Ser específica: o que, onde, como</td></tr>
+        <tr><td style="color:var(--t1)">"Refaz tudo"</td><td style="color:var(--err)">Alto</td><td>Pedir ajustes pontuais</td></tr>
+        <tr><td style="color:var(--t1)">Comandos diretos (/criar-site)</td><td style="color:var(--ok)">Baixo</td><td>Já é o melhor caminho</td></tr>
+        <tr><td style="color:var(--t1)">/gsd-fast pra tarefas simples</td><td style="color:var(--ok)">Baixo</td><td>Já é o melhor caminho</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 8: COLA ==================== -->
+<div class="page" id="page-cola">
+<div class="W">
+  <div>
+    <div class="ey">Referência rápida</div>
+    <h1 class="DH">Cola<br><em>Rápida</em></h1>
+    <p class="dl">Todos os comandos e frases úteis numa página. Copie e cole direto no Claude Code.</p>
+  </div>
+
+  <div class="code"><div class="code-body"><span class="cm"># ─── PRIMEIROS PASSOS ───</span>
+<span class="ch">/começar</span>          <span class="cm">introdução ao Claude Code</span>
+<span class="ch">/ajuda</span>            <span class="cm">ver todos os comandos</span>
+<span class="ch">/iniciar</span>          <span class="cm">começar sessão de trabalho</span>
+
+<span class="cm"># ─── CRIAR ───</span>
+<span class="ch">/novo-projeto</span>     <span class="cm">projeto do zero com wizard</span>
+<span class="ch">/criar-site</span>       <span class="cm">site ou landing page</span>
+<span class="ch">/criar-artigo</span>     <span class="cm">artigo científico</span>
+<span class="ch">/criar-roteiro</span>    <span class="cm">roteiro de vídeo</span>
+
+<span class="cm"># ─── AUTOMATIZAR ───</span>
+<span class="ch">/scraping</span>         <span class="cm">coletar dados de sites</span>
+<span class="ch">/analisar-dados</span>   <span class="cm">gráficos e análises</span>
+<span class="ch">/postar-conteúdo</span>  <span class="cm">conteúdo pra redes sociais</span>
+
+<span class="cm"># ─── GERENCIAR ───</span>
+<span class="ch">/review</span>           <span class="cm">revisar projeto atual</span>
+<span class="ch">/explicar</span>         <span class="cm">entender um código</span>
+<span class="ch">/commit</span>           <span class="cm">salvar progresso (git)</span>
+<span class="ch">/commit-push-pr</span>   <span class="cm">salvar + publicar + PR</span>
+
+<span class="cm"># ─── PROJETOS GRANDES ───</span>
+<span class="ch">/gsd-new-project</span>  <span class="cm">projeto estruturado com fases</span>
+<span class="ch">/gsd-next</span>         <span class="cm">próximo passo automático</span>
+<span class="ch">/gsd-fast</span>         <span class="cm">tarefa rápida e leve</span>
+<span class="ch">/gsd-progress</span>     <span class="cm">ver progresso do projeto</span>
+
+<span class="cm"># ─── DESIGN ───</span>
+<span class="ch">/gsp-start</span>        <span class="cm">iniciar design system</span>
+
+<span class="cm"># ─── PROTEÇÃO ───</span>
+<span class="ch">/hookify [regra]</span>  <span class="cm">criar guardrail em português</span>
+<span class="ch">/hookify:list</span>     <span class="cm">ver regras ativas</span>
+
+<span class="cm"># ─── MEMÓRIA ───</span>
+<span class="ch">/revise-claude-md</span> <span class="cm">atualizar configuração</span></div><button class="cpbtn" onclick="cpCode(this)">Copiar</button></div>
+
+  <div class="divider"></div>
+
+  <div class="sh">Frases úteis pra dizer ao Claude</div>
+  <p style="font-size:13px;color:var(--t3);margin-bottom:16px">Você não precisa de comandos pra tudo. Essas frases em português normal funcionam perfeitamente:</p>
+  <div class="g2">
+    <div class="cmd"><div class="cmd-name">"Explica o que você fez"</div><div class="cmd-desc">Quando não entender algo que ele fez</div></div>
+    <div class="cmd"><div class="cmd-name">"Mostra o resultado"</div><div class="cmd-desc">Pra ver preview antes de salvar</div></div>
+    <div class="cmd"><div class="cmd-name">"Faz backup antes"</div><div class="cmd-desc">Antes de alterar dados importantes</div></div>
+    <div class="cmd"><div class="cmd-name">"Em português simples"</div><div class="cmd-desc">Se a explicação ficou técnica demais</div></div>
+    <div class="cmd"><div class="cmd-name">"O que você recomenda?"</div><div class="cmd-desc">Quando não souber o próximo passo</div></div>
+    <div class="cmd"><div class="cmd-name">"Não, quero assim..."</div><div class="cmd-desc">Corrigir — ele aprende e lembra</div></div>
+    <div class="cmd"><div class="cmd-name">"Isso é seguro?"</div><div class="cmd-desc">Se desconfiar de alguma ação</div></div>
+    <div class="cmd"><div class="cmd-name">"Salva meu progresso"</div><div class="cmd-desc">Mesma coisa que /commit</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sh">Perguntas frequentes</div>
+  <div class="faq">
+    <div class="fi"><button class="fq" onclick="tf(this)">O que é um "terminal"? <span class="ficon">+</span></button><div class="fa">É a tela preta onde você digita comandos. No VS Code, ele fica na parte de baixo da janela. É o "controle remoto" do computador por texto. Você vai usar pra conversar com o Claude Code.</div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">O que é Git? <span class="ficon">+</span></button><div class="fa">Um sistema de "Ctrl+Z infinito" do seu projeto. Cada vez que você faz /commit, ele salva uma versão completa. Se algo der errado, você volta pra qualquer versão anterior. É como ter 100 pontos de salvamento.</div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">O que é deploy? <span class="ficon">+</span></button><div class="fa">É colocar seu site no ar pra todo mundo ver. Antes do deploy, só você vê (no seu computador). Depois, qualquer pessoa com o link pode acessar. O Vercel faz isso de graça pra sites estáticos.</div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">O que é Python? <span class="ficon">+</span></button><div class="fa">Uma linguagem de programação super popular e fácil de aprender. É a que o Claude usa quando você pede pra coletar dados, analisar planilhas ou automatizar tarefas. Você não precisa aprender Python — o Claude escreve pra você.</div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">O que são tokens? <span class="ficon">+</span></button><div class="fa">São os "créditos" consumidos a cada conversa. Quanto mais longa a conversa e mais detalhada a resposta, mais tokens são usados. Pedidos claros e sessões curtas economizam tokens.</div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Posso usar pra trabalho real? <span class="ficon">+</span></button><div class="fa">Sim! Você pode criar sites reais, coletar dados de verdade, escrever artigos, gerar conteúdo pra redes. Tudo que o Claude produz é seu. Só revise antes de publicar — especialmente dados e referências científicas.</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="text-align:center;padding:32px 0">
+    <div class="ey">Setup por</div>
+    <p style="font-family:var(--f-d);font-weight:700;font-size:22px;color:var(--t1);margin-bottom:8px">Otávio</p>
+    <p style="font-size:13px;color:var(--t3)">Se precisar de ajuda, manda mensagem. Se o Claude fizer algo estranho, me avisa.</p>
+  </div>
+
+  <div class="footer">Rosa · Claude Code Setup · Abril 2026</div>
+</div>
+</div>
+
+</main>
+
+<script>
+function pg(id,btn){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false')});
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function cpCode(btn){
+  var code=btn.parentElement.querySelector('.code-body');
+  var text=code.innerText||code.textContent;
+  navigator.clipboard.writeText(text).then(function(){
+    btn.textContent='Copiado!';btn.classList.add('ok');
+    setTimeout(function(){btn.textContent='Copiar';btn.classList.remove('ok')},2000);
+  });
+}
+
+function tf(el){
+  el.closest('.fi').classList.toggle('open');
+}
+
+// Hash navigation
+if(location.hash){var h=location.hash.slice(1);var b=document.querySelector('[data-tab="'+h+'"]');if(b)pg(h,b)}
+</script>
+</body>
+</html>
